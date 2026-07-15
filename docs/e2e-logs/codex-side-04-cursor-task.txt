@@ -1,0 +1,71 @@
+Reading additional input from stdin...
+OpenAI Codex v0.143.0
+--------
+workdir: /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 019f650b-ceb7-7330-85c5-8a18d4c451a4
+--------
+user
+Invoke the skill $cursor-task exactly once with arguments: --write Do not modify any files. Reply with exactly this single token and nothing else: E2E_CURSOR_TASK_OK. Return the complete command stdout verbatim.
+2026-07-15T09:11:42.055070Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_request\", error_description=\"No access token was provided in this request\", resource_metadata=\"https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp/\"" })
+exec
+/bin/zsh -lc "sed -n '1,240p' /Users/maozhen/.codex/plugins/cache/cursor-companion-dev/cursor-companion/0.1.0/skills/cursor-task/SKILL.md" in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ succeeded in 0ms:
+---
+name: cursor-task
+description: Delegate investigation, implementation, or follow-up work to the Cursor Agent CLI.
+disable-model-invocation: true
+---
+
+Run this shell snippet exactly once and return the complete stdout verbatim.
+
+```bash
+plugin_root="${PLUGIN_ROOT:-}"
+if [ -z "$plugin_root" ]; then
+  plugin_root="$(ls -d "$HOME"/.codex/plugins/cache/cursor-companion-dev/cursor-companion/*/ 2>/dev/null | sort -V | tail -1)"
+  plugin_root="${plugin_root%/}"
+fi
+if [ -z "$plugin_root" ] || [ ! -f "$plugin_root/scripts/cursor-companion.mjs" ]; then
+  echo "Could not resolve PLUGIN_ROOT for cursor-companion" >&2
+  exit 1
+fi
+node "$plugin_root/scripts/cursor-companion.mjs" task
+```
+
+Append the user's arguments as separate argv elements. Add `--write` unless the user explicitly requests read-only work. Never interpolate the raw argument string with `eval`.
+
+For continuation requests (`--resume`, `--resume-last`), pass those flags through. For a fresh run, pass `--fresh`.
+
+exec
+/bin/zsh -lc 'plugin_root="${PLUGIN_ROOT:-}"
+if [ -z "$plugin_root" ]; then
+  plugin_root="$(ls -d "$HOME"/.codex/plugins/cache/cursor-companion-dev/cursor-companion/*/ 2>/dev/null | sort -V | tail -1)"
+  plugin_root="${plugin_root%/}"
+fi
+if [ -z "$plugin_root" ] || [ ! -f "$plugin_root/scripts/cursor-companion.mjs" ]; then
+  echo "Could not resolve PLUGIN_ROOT for cursor-companion" >&2
+  exit 1
+fi
+node "$plugin_root/scripts/cursor-companion.mjs" task --fresh --write "Do not modify any files. Reply with exactly this single token and nothing else: E2E_CURSOR_TASK_OK. Return the complete command stdout verbatim."' in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ succeeded in 16678ms:
+[cursor] Starting Cursor Companion Task: Do not modify any files. Reply with exactly this single token and nothing else: .
+[cursor] Created Cursor chat 4b2743f2-ea48-4785-8ff8-1d7a8e0819a9.
+[cursor] Running Cursor task.
+E2E_CURSOR_TASK_OK
+
+codex
+[cursor] Starting Cursor Companion Task: Do not modify any files. Reply with exactly this single token and nothing else: .
+[cursor] Created Cursor chat 4b2743f2-ea48-4785-8ff8-1d7a8e0819a9.
+[cursor] Running Cursor task.
+E2E_CURSOR_TASK_OK
+tokens used
+16,077
+[cursor] Starting Cursor Companion Task: Do not modify any files. Reply with exactly this single token and nothing else: .
+[cursor] Created Cursor chat 4b2743f2-ea48-4785-8ff8-1d7a8e0819a9.
+[cursor] Running Cursor task.
+E2E_CURSOR_TASK_OK

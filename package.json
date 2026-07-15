@@ -1,0 +1,16 @@
+{
+  "name": "codex-plugin-cursor-companion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Use the local Cursor Agent CLI from Codex for reviews, delegated tasks, and session transfer.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-plugin.mjs",
+    "check": "npm run validate && npm test"
+  }
+}

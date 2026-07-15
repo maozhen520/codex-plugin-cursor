@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+.codex/cursor-companion/
+
+# E2E runtime artifacts (keep screenshots + report; ignore ephemeral state)
+docs/e2e-logs/data/
+docs/e2e-logs/data-codex-side/
+docs/e2e-logs/tmp-*
+docs/e2e-fixture/.git/

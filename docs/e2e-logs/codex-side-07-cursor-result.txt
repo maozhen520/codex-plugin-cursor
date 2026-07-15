@@ -1,0 +1,71 @@
+Reading additional input from stdin...
+OpenAI Codex v0.143.0
+--------
+workdir: /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 019f650a-5981-7d82-9696-ed283ac6fce2
+--------
+user
+Invoke the skill $cursor-result exactly once with no extra arguments. Return the complete command stdout verbatim.
+2026-07-15T09:10:08.192970Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_request\", error_description=\"No access token was provided in this request\", resource_metadata=\"https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp/\"" })
+codex
+Using `cursor-result` because you explicitly requested that skill.
+exec
+/bin/zsh -lc "sed -n '1,220p' /Users/maozhen/.codex/plugins/cache/cursor-companion-dev/cursor-companion/0.1.0/skills/cursor-result/SKILL.md" in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ succeeded in 0ms:
+---
+name: cursor-result
+description: Show the complete stored Cursor job result for a finished background job.
+disable-model-invocation: true
+---
+
+Run this shell snippet exactly once and return the complete stdout verbatim without summarizing findings.
+
+```bash
+plugin_root="${PLUGIN_ROOT:-}"
+if [ -z "$plugin_root" ]; then
+  plugin_root="$(ls -d "$HOME"/.codex/plugins/cache/cursor-companion-dev/cursor-companion/*/ 2>/dev/null | sort -V | tail -1)"
+  plugin_root="${plugin_root%/}"
+fi
+if [ -z "$plugin_root" ] || [ ! -f "$plugin_root/scripts/cursor-companion.mjs" ]; then
+  echo "Could not resolve PLUGIN_ROOT for cursor-companion" >&2
+  exit 1
+fi
+node "$plugin_root/scripts/cursor-companion.mjs" result
+```
+
+Append the user's arguments as separate argv elements. Never interpolate the raw argument string with `eval`.
+
+exec
+/bin/zsh -lc 'plugin_root="${PLUGIN_ROOT:-}"
+if [ -z "$plugin_root" ]; then
+  plugin_root="$(ls -d "$HOME"/.codex/plugins/cache/cursor-companion-dev/cursor-companion/*/ 2>/dev/null | sort -V | tail -1)"
+  plugin_root="${plugin_root%/}"
+fi
+if [ -z "$plugin_root" ] || [ ! -f "$plugin_root/scripts/cursor-companion.mjs" ]; then
+  echo "Could not resolve PLUGIN_ROOT for cursor-companion" >&2
+  exit 1
+fi
+node "$plugin_root/scripts/cursor-companion.mjs" result' in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ succeeded in 0ms:
+E2E_CURSOR_TASK_OK
+
+Cursor chat ID: c30dad6e-0a78-4435-8e85-7a953ee6a61c
+Resume in Cursor CLI: agent resume c30dad6e-0a78-4435-8e85-7a953ee6a61c
+
+codex
+E2E_CURSOR_TASK_OK
+
+Cursor chat ID: c30dad6e-0a78-4435-8e85-7a953ee6a61c
+Resume in Cursor CLI: agent resume c30dad6e-0a78-4435-8e85-7a953ee6a61c
+tokens used
+15,324
+E2E_CURSOR_TASK_OK
+
+Cursor chat ID: c30dad6e-0a78-4435-8e85-7a953ee6a61c
+Resume in Cursor CLI: agent resume c30dad6e-0a78-4435-8e85-7a953ee6a61c

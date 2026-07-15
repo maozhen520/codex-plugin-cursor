@@ -1,0 +1,57 @@
+[cursor] Starting Review: working tree diff.
+[cursor] Running Cursor review.
+## 审查结论
+
+工作树对 `app.js` 有两处改动：`add` 引入了明确的 off-by-one；`greet` 增加了空名兜底。按严重程度如下。
+
+---
+
+### 高：`add` 故意算错（功能回归）
+
+```1:4:app.js
+function add(a, b) {
+  // intentional off-by-one for review
+  return a + b + 1;
+}
+```
+
+- **问题**：对所有调用方，`add(a, b)` 的结果都比正确和多 1。
+- **影响**：任何依赖加法语义的逻辑都会算错；注释写明是 intentional，但若这不是仅用于 review 的 fixture，属于直接 bug。
+- **建议**：恢复为 `return a + b;`，或若必须保留错误行为，改名/加测试文档说明这是故意坏代码，避免被当真实现合入。
+
+---
+
+### 中：`greet` 空值分支与既有约定不一致
+
+```6:11:app.js
+function greet(name) {
+  if (!name) {
+    return "Hello";
+  }
+  return "Hello, " + name;
+}
+```
+
+- **问题**：`!name` 会把 `""`、`null`、`undefined`、`0`、`false` 一律当成无名字。
+- **行为变化**：原先 `greet("")` / `greet(undefined)` 会得到 `"Hello, "` / `"Hello, undefined"`；现在变成 `"Hello"`（无逗号、无空格后缀）。
+- **建议**：若只想处理缺省名字，用显式判断更清晰，例如 `name == null || name === ""`，并确认调用方是否依赖旧字符串格式。
+
+---
+
+### 低：缺少类型/输入校验（既有问题，改动未改善）
+
+- `add` 仍可对非数字做 `+`（字符串拼接等），off-by-one 后更难察觉。
+- `greet` 对数字等非字符串会得到如 `"Hello, 123"`，行为未文档化。
+- 本次 diff 未引入新风险，但若要加固，可在边界上做类型约束或测试。
+
+---
+
+## 总结
+
+| 严重度 | 位置 | 摘要 |
+|--------|------|------|
+| 高 | `app.js:2-3` | `add` 固定多加 1，破坏加法语义 |
+| 中 | `app.js:7-9` | 空名兜底改变返回格式，且 `!name` 过宽 |
+| 低 | `app.js` 整体 | 无类型守卫；非本次引入 |
+
+**合入前**：除非这是故意给审查/e2e 用的坏样例，否则应先修掉 `add` 的 off-by-one；再确认 `greet` 空名格式是否为产品期望。

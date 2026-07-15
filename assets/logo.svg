@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Cursor Companion">
+  <rect width="128" height="128" rx="26" fill="#0B0B0F"/>
+  <path d="M40 34l48 30-48 30z" fill="#FFFFFF" opacity="0.92"/>
+  <path d="M40 34l48 30-24 6z" fill="#8A8A94"/>
+  <circle cx="94" cy="34" r="8" fill="#4C8BF5"/>
+</svg>

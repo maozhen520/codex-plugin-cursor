@@ -1,0 +1,86 @@
+Reading additional input from stdin...
+OpenAI Codex v0.143.0
+--------
+workdir: /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 019f64fd-3f27-7222-b3db-db87850cc02a
+--------
+user
+Invoke the skill $cursor-setup exactly once. Follow its instructions and return the complete command stdout verbatim with no summary.
+2026-07-15T08:55:47.926700Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_request\", error_description=\"No access token was provided in this request\", resource_metadata=\"https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp/\"" })
+codex
+Using `cursor-setup` to run its prescribed setup check exactly once.
+exec
+/bin/zsh -lc "sed -n '1,240p' /Users/maozhen/.codex/plugins/cache/cursor-companion-dev/cursor-companion/0.1.0/skills/cursor-setup/SKILL.md" in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ succeeded in 0ms:
+---
+name: cursor-setup
+description: Check the local Cursor Agent CLI, authentication, and optional review-gate configuration.
+disable-model-invocation: true
+---
+
+Run this command exactly once and return its complete output:
+
+```bash
+node "${PLUGIN_ROOT}/scripts/cursor-companion.mjs" setup
+```
+
+Append each user argument as a separate argv element after `setup`. Do not rewrite flags. Do not install packages unless the runtime output explicitly asks the user to do so.
+
+exec
+/bin/zsh -lc 'PLUGIN_ROOT=/Users/maozhen/.codex/plugins/cache/cursor-companion-dev/cursor-companion/0.1.0 node "/Users/maozhen/.codex/plugins/cache/cursor-companion-dev/cursor-companion/0.1.0/scripts/cursor-companion.mjs" setup' in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ succeeded in 1569ms:
+# Cursor Setup
+
+Status: ready
+
+Checks:
+- node: v22.17.0
+- npm: not required
+- cursor: 2026.07.09-a3815c0
+- auth: authenticated
+- model: Cursor model selection is optional via --model on task commands.
+- session runtime: Cursor Agent ready
+- review gate: disabled
+
+Next steps:
+- Optional: run `$cursor-setup --enable-review-gate` to require a Cursor review before stop.
+
+codex
+# Cursor Setup
+
+Status: ready
+
+Checks:
+- node: v22.17.0
+- npm: not required
+- cursor: 2026.07.09-a3815c0
+- auth: authenticated
+- model: Cursor model selection is optional via --model on task commands.
+- session runtime: Cursor Agent ready
+- review gate: disabled
+
+Next steps:
+- Optional: run `$cursor-setup --enable-review-gate` to require a Cursor review before stop.
+tokens used
+15,874
+# Cursor Setup
+
+Status: ready
+
+Checks:
+- node: v22.17.0
+- npm: not required
+- cursor: 2026.07.09-a3815c0
+- auth: authenticated
+- model: Cursor model selection is optional via --model on task commands.
+- session runtime: Cursor Agent ready
+- review gate: disabled
+
+Next steps:
+- Optional: run `$cursor-setup --enable-review-gate` to require a Cursor review before stop.

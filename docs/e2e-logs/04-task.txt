@@ -1,0 +1,3 @@
+[cursor] Starting Cursor Companion Task: Do not modify any files. Reply with exactly this single token and nothing else: .
+[cursor] Running Cursor task.
+E2E_CURSOR_TASK_OK

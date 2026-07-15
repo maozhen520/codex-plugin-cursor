@@ -1,0 +1,22 @@
+# Cursor Status
+
+Session runtime: Cursor Agent ready
+Review gate: disabled
+
+Latest finished:
+- task-mrluby78-jpck91 | completed | task | Cursor Companion Task: Do not modify any files. Reply with exactly this single token and nothing else: 
+  Summary: Do not modify any files. Reply with exactly this single token and nothing els...
+  Phase: done
+  Duration: 11s
+
+Recent jobs:
+- review-mrluarqi-e57w23 | completed | adversarial-review | Adversarial Review: working tree diff
+  Summary: # Cursor Adversarial Review
+  Phase: done
+  Duration: 19s
+  Cursor chat ID: 4016f3a7-5597-48c6-86c8-06f20503a3ff
+  Resume in Cursor CLI: agent resume 4016f3a7-5597-48c6-86c8-06f20503a3ff
+- review-mrlu91fr-b9l4yd | completed | review | Review: working tree diff
+  Summary: ## 审查结论
+  Phase: done
+  Duration: 1m 12s

@@ -1,0 +1,2 @@
+Cursor task started in the background. Check $cursor-status task-mrludely-ge236g.
+BG_ID=task-mrludely-ge236g

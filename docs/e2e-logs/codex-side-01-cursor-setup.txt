@@ -1,0 +1,110 @@
+Reading additional input from stdin...
+OpenAI Codex v0.143.0
+--------
+workdir: /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 019f6502-5134-7702-b0d5-0faf455e5989
+--------
+user
+Invoke the skill $cursor-setup exactly once. Follow its instructions and return the complete command stdout verbatim with no summary.
+2026-07-15T09:01:20.568398Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_request\", error_description=\"No access token was provided in this request\", resource_metadata=\"https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp/\"" })
+2026-07-15T09:01:22.702454Z ERROR rmcp::transport::worker: worker quit with fatal: Client error: HTTP request failed: http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp), when send initialized notification
+codex
+Using `cursor-companion:cursor-setup` once, per your request.
+exec
+/bin/zsh -lc "sed -n '1,220p' /Users/maozhen/.codex/plugins/cache/cursor-companion-dev/cursor-companion/0.1.0/skills/cursor-setup/SKILL.md" in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ succeeded in 0ms:
+---
+name: cursor-setup
+description: Check the local Cursor Agent CLI, authentication, and optional review-gate configuration.
+disable-model-invocation: true
+---
+
+Run this command exactly once and return its complete output:
+
+```bash
+node "${PLUGIN_ROOT}/scripts/cursor-companion.mjs" setup
+```
+
+Append each user argument as a separate argv element after `setup`. Do not rewrite flags. Do not install packages unless the runtime output explicitly asks the user to do so.
+
+exec
+/bin/zsh -lc 'PLUGIN_ROOT=/Users/maozhen/.codex/plugins/cache/cursor-companion-dev/cursor-companion/0.1.0 node "${PLUGIN_ROOT}/scripts/cursor-companion.mjs" setup' in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ exited 1 in 0ms:
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module '/scripts/cursor-companion.mjs'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.17.0
+
+exec
+/bin/zsh -lc 'export PLUGIN_ROOT=/Users/maozhen/.codex/plugins/cache/cursor-companion-dev/cursor-companion/0.1.0
+node "${PLUGIN_ROOT}/scripts/cursor-companion.mjs" setup' in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ succeeded in 1603ms:
+# Cursor Setup
+
+Status: ready
+
+Checks:
+- node: v22.17.0
+- npm: not required
+- cursor: 2026.07.09-a3815c0
+- auth: authenticated
+- model: Cursor model selection is optional via --model on task commands.
+- session runtime: Cursor Agent ready
+- review gate: disabled
+
+Next steps:
+- Optional: run `$cursor-setup --enable-review-gate` to require a Cursor review before stop.
+
+codex
+# Cursor Setup
+
+Status: ready
+
+Checks:
+- node: v22.17.0
+- npm: not required
+- cursor: 2026.07.09-a3815c0
+- auth: authenticated
+- model: Cursor model selection is optional via --model on task commands.
+- session runtime: Cursor Agent ready
+- review gate: disabled
+
+Next steps:
+- Optional: run `$cursor-setup --enable-review-gate` to require a Cursor review before stop.
+tokens used
+16,848
+# Cursor Setup
+
+Status: ready
+
+Checks:
+- node: v22.17.0
+- npm: not required
+- cursor: 2026.07.09-a3815c0
+- auth: authenticated
+- model: Cursor model selection is optional via --model on task commands.
+- session runtime: Cursor Agent ready
+- review gate: disabled
+
+Next steps:
+- Optional: run `$cursor-setup --enable-review-gate` to require a Cursor review before stop.

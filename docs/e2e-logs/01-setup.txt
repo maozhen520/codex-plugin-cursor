@@ -1,0 +1,15 @@
+# Cursor Setup
+
+Status: ready
+
+Checks:
+- node: v22.17.0
+- npm: not required
+- cursor: 2026.07.09-a3815c0
+- auth: authenticated
+- model: Cursor model selection is optional via --model on task commands.
+- session runtime: Cursor Agent ready
+- review gate: disabled
+
+Next steps:
+- Optional: run `$cursor-setup --enable-review-gate` to require a Cursor review before stop.

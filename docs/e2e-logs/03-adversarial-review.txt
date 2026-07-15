@@ -1,0 +1,17 @@
+[cursor] Starting Adversarial Review: working tree diff.
+[cursor] Running Cursor review.
+# Cursor Adversarial Review
+
+Target: working tree diff
+Verdict: needs-attention
+
+禁止合入：`add` 被改成恒定多加 1，任何依赖该函数做计数/金额/索引的调用方都会得到系统性错误结果。
+
+Findings:
+- [critical] add 引入确定性 off-by-one，破坏加法不变量 (app.js:1-3)
+  `add` 从 `return a + b` 变为 `return a + b + 1`（注释也写明 intentional off-by-one）。该路径对所有合法数值输入恒定失败：`add(0,0)` 得 1、`add(2,3)` 得 6，不再满足加法交换/结合与单位元语义。若该导出被用于累加、差量、分页偏移或校验和，错误会静默传播且难用日志区分。这不是边界 case，而是核心算术契约被主动破坏。
+  Recommendation: 恢复为 `return a + b;`，删除刻意 +1；补上 `add(0,0)===0`、`add(2,3)===5` 等回归测试，并确认无调用方已为该错误行为做了补偿。
+
+Next steps:
+- 还原 `add` 的正确实现并移除 intentional off-by-one 注释
+- 为 `add` 增加覆盖零值与典型正负输入的单元测试后再审

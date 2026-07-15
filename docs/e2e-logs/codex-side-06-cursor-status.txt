@@ -1,0 +1,131 @@
+Reading additional input from stdin...
+OpenAI Codex v0.143.0
+--------
+workdir: /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 019f6509-c2ab-77d1-86f3-be162c0e0325
+--------
+user
+Invoke the skill $cursor-status exactly once with no extra arguments. Return the complete command stdout verbatim.
+2026-07-15T09:09:28.478496Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_request\", error_description=\"No access token was provided in this request\", resource_metadata=\"https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp/\"" })
+codex
+Using `cursor-status` to inspect the exact command it requires, then I’ll run it once with no extra arguments and return its stdout verbatim.
+exec
+/bin/zsh -lc "sed -n '1,220p' /Users/maozhen/.codex/plugins/cache/cursor-companion-dev/cursor-companion/0.1.0/skills/cursor-status/SKILL.md" in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ succeeded in 0ms:
+---
+name: cursor-status
+description: Show active and recent Cursor background jobs for the current repository.
+disable-model-invocation: true
+---
+
+Run this shell snippet exactly once and return the complete stdout verbatim.
+
+```bash
+plugin_root="${PLUGIN_ROOT:-}"
+if [ -z "$plugin_root" ]; then
+  plugin_root="$(ls -d "$HOME"/.codex/plugins/cache/cursor-companion-dev/cursor-companion/*/ 2>/dev/null | sort -V | tail -1)"
+  plugin_root="${plugin_root%/}"
+fi
+if [ -z "$plugin_root" ] || [ ! -f "$plugin_root/scripts/cursor-companion.mjs" ]; then
+  echo "Could not resolve PLUGIN_ROOT for cursor-companion" >&2
+  exit 1
+fi
+node "$plugin_root/scripts/cursor-companion.mjs" status
+```
+
+Append the user's arguments as separate argv elements. Never interpolate the raw argument string with `eval`.
+
+exec
+/bin/zsh -lc 'plugin_root="${PLUGIN_ROOT:-}"
+if [ -z "$plugin_root" ]; then
+  plugin_root="$(ls -d "$HOME"/.codex/plugins/cache/cursor-companion-dev/cursor-companion/*/ 2>/dev/null | sort -V | tail -1)"
+  plugin_root="${plugin_root%/}"
+fi
+if [ -z "$plugin_root" ] || [ ! -f "$plugin_root/scripts/cursor-companion.mjs" ]; then
+  echo "Could not resolve PLUGIN_ROOT for cursor-companion" >&2
+  exit 1
+fi
+node "$plugin_root/scripts/cursor-companion.mjs" status' in /Users/maozhen/Documents/codex-plugin-cursor/docs/e2e-fixture
+ succeeded in 1474ms:
+# Cursor Status
+
+Session runtime: Cursor Agent ready
+Review gate: disabled
+
+Latest finished:
+- task-mrluxerp-8h5jfk | completed | task | Cursor Companion Task: Do not modify any files. Reply with exactly this single token and nothing else: 
+  Summary: Do not modify any files. Reply with exactly this single token and nothing els...
+  Phase: done
+  Duration: 20s
+  Cursor chat ID: c30dad6e-0a78-4435-8e85-7a953ee6a61c
+  Resume in Cursor CLI: agent resume c30dad6e-0a78-4435-8e85-7a953ee6a61c
+
+Recent jobs:
+- review-mrluvip3-sgqhgh | completed | adversarial-review | Adversarial Review: working tree diff
+  Summary: # Cursor Adversarial Review
+  Phase: done
+  Duration: 34s
+  Cursor chat ID: e3dde9f9-0d46-4ef1-9bfe-f0809159b5f4
+  Resume in Cursor CLI: agent resume e3dde9f9-0d46-4ef1-9bfe-f0809159b5f4
+- review-mrluts6u-g5khde | completed | review | Review: working tree diff
+  Summary: ## 代码审查结果
+  Phase: done
+  Duration: 23s
+
+codex
+# Cursor Status
+
+Session runtime: Cursor Agent ready
+Review gate: disabled
+
+Latest finished:
+- task-mrluxerp-8h5jfk | completed | task | Cursor Companion Task: Do not modify any files. Reply with exactly this single token and nothing else: 
+  Summary: Do not modify any files. Reply with exactly this single token and nothing els...
+  Phase: done
+  Duration: 20s
+  Cursor chat ID: c30dad6e-0a78-4435-8e85-7a953ee6a61c
+  Resume in Cursor CLI: agent resume c30dad6e-0a78-4435-8e85-7a953ee6a61c
+
+Recent jobs:
+- review-mrluvip3-sgqhgh | completed | adversarial-review | Adversarial Review: working tree diff
+  Summary: # Cursor Adversarial Review
+  Phase: done
+  Duration: 34s
+  Cursor chat ID: e3dde9f9-0d46-4ef1-9bfe-f0809159b5f4
+  Resume in Cursor CLI: agent resume e3dde9f9-0d46-4ef1-9bfe-f0809159b5f4
+- review-mrluts6u-g5khde | completed | review | Review: working tree diff
+  Summary: ## 代码审查结果
+  Phase: done
+  Duration: 23s
+tokens used
+15,911
+# Cursor Status
+
+Session runtime: Cursor Agent ready
+Review gate: disabled
+
+Latest finished:
+- task-mrluxerp-8h5jfk | completed | task | Cursor Companion Task: Do not modify any files. Reply with exactly this single token and nothing else: 
+  Summary: Do not modify any files. Reply with exactly this single token and nothing els...
+  Phase: done
+  Duration: 20s
+  Cursor chat ID: c30dad6e-0a78-4435-8e85-7a953ee6a61c
+  Resume in Cursor CLI: agent resume c30dad6e-0a78-4435-8e85-7a953ee6a61c
+
+Recent jobs:
+- review-mrluvip3-sgqhgh | completed | adversarial-review | Adversarial Review: working tree diff
+  Summary: # Cursor Adversarial Review
+  Phase: done
+  Duration: 34s
+  Cursor chat ID: e3dde9f9-0d46-4ef1-9bfe-f0809159b5f4
+  Resume in Cursor CLI: agent resume e3dde9f9-0d46-4ef1-9bfe-f0809159b5f4
+- review-mrluts6u-g5khde | completed | review | Review: working tree diff
+  Summary: ## 代码审查结果
+  Phase: done
+  Duration: 23s

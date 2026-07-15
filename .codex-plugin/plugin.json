@@ -1,0 +1,44 @@
+{
+  "name": "cursor-companion",
+  "version": "0.1.0",
+  "description": "Use the local Cursor Agent CLI from Codex for read-only reviews, delegated tasks, background job control, and resumable Cursor sessions.",
+  "author": {
+    "name": "Maozhen"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "cursor",
+    "cursor-agent",
+    "review",
+    "agent",
+    "delegation"
+  ],
+  "skills": "./skills/",
+  "hooks": {},
+  "interface": {
+    "displayName": "Cursor Companion",
+    "shortDescription": "Delegate reviews and tasks to the Cursor Agent CLI from Codex",
+    "longDescription": "Cursor Companion lets Codex drive the locally installed Cursor Agent CLI. Use it to run read-only code reviews, delegate write-capable or read-only tasks to Cursor, track background Cursor jobs, and hand the current Codex conversation off to a resumable Cursor session.",
+    "developerName": "Maozhen",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use Cursor to review my uncommitted changes",
+      "Delegate this refactor to Cursor and run its tests",
+      "Have Cursor take over this conversation"
+    ],
+    "brandColor": "#000000",
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/logo.svg",
+    "screenshots": [
+      "./docs/e2e-screenshots/2026-07-15/01-cursor-setup.png",
+      "./docs/e2e-screenshots/2026-07-15/02-cursor-review.png",
+      "./docs/e2e-screenshots/2026-07-15/04-cursor-task.png",
+      "./docs/e2e-screenshots/2026-07-15/05-cursor-transfer.png"
+    ]
+  }
+}

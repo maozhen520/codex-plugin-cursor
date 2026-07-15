@@ -1,0 +1,5 @@
+# Cursor Transfer
+
+Imported 3 messages from Codex.
+Cursor chat ID: 5b2b9af6-751e-4e20-b52b-ffd7c6fb1a4f
+Resume in Cursor CLI: agent resume 5b2b9af6-751e-4e20-b52b-ffd7c6fb1a4f

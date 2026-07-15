@@ -1,0 +1,20 @@
+Cursor Companion for Codex
+Copyright 2026 Maozhen
+
+This product includes Git review, process control, rendering, tracked-job, and
+test-fixture software adapted from cursor-plugin-codex and, upstream of it,
+codex-plugin-cc:
+https://github.com/openai/codex-plugin-cc
+
+codex-plugin-cc is licensed under the Apache License, Version 2.0.
+Copyright OpenAI.
+
+The Cursor Agent CLI runtime, Codex-session transcript normalization,
+Codex-to-Cursor transfer, skills, documentation, and integration changes are
+original to this project.
+
+The Codex plugin structure (.codex-plugin/plugin.json and marketplace
+conventions) was developed with reference to the plugins bundled with the
+Codex CLI.
+
+This independent integration is not an official OpenAI or Cursor product.
